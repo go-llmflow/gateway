@@ -24,7 +24,7 @@ jobs:
       # A throw-away database with trust authentication: no password
       # exists, so none can leak from the workflow.
       postgres:
-        image: postgres:18@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 # multi-arch index of postgres:18 (18.7, PG_MAJOR=18 read from its amd64 config), read 2026-11-15
+        image: postgres:18@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579 # multi-arch index of postgres:18 (18.7, PG_MAJOR=18 read from its amd64 config), read 2026-11-15
         env:
           POSTGRES_HOST_AUTH_METHOD: trust
           POSTGRES_DB: llmflow
@@ -175,4 +175,4 @@ jobs:
           go-version: stable
           check-latest: true
       - name: govulncheck
-        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
